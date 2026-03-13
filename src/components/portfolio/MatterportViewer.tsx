@@ -1,5 +1,7 @@
 "use client";
 
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Maximize, Share2 } from "lucide-react";
 
@@ -11,10 +13,14 @@ interface MatterportViewerProps {
 }
 
 export function MatterportViewer({ isOpen, onClose, title, url }: MatterportViewerProps) {
-  // Use a placeholder URL if none provided (Matterport demo example)
   const embedUrl = url || "https://my.matterport.com/show/?m=JrwZQyG4b8a&play=1";
 
-  return (
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -68,6 +74,7 @@ export function MatterportViewer({ isOpen, onClose, title, url }: MatterportView
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

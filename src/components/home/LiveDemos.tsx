@@ -1,32 +1,44 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { Play, ArrowRight, Fullscreen } from "lucide-react";
+import { MatterportViewer } from "@/components/portfolio/MatterportViewer";
 
 const demos = [
   {
     title: "Luxury Penthouse",
     location: "New York, NY",
     image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2675&auto=format&fit=crop",
-    color: "from-accent-cyan"
+    color: "from-accent-cyan",
+    url: "https://my.matterport.com/show/?m=oCipEh8jqPy"
   },
   {
     title: "Boutique Hotel",
     location: "Paris, France",
     image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2670&auto=format&fit=crop",
-    color: "from-accent-purple"
+    color: "from-accent-purple",
+    url: "https://my.matterport.com/show/?m=B2R5xW6Lq2k"
   },
   {
     title: "Flagship Retail",
     location: "Tokyo, Japan",
     image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2670&auto=format&fit=crop",
-    color: "from-emerald-400"
+    color: "from-emerald-400",
+    url: "https://my.matterport.com/show/?m=L4w9wPZ6R7u"
   }
 ];
 
 export function LiveDemos() {
   const [activeDemo, setActiveDemo] = useState<number | null>(null);
+  const [viewerOpen, setViewerOpen] = useState(false);
+  const [selectedDemo, setSelectedDemo] = useState({ title: "", url: "" });
+
+  const openViewer = (title: string, url: string) => {
+    setSelectedDemo({ title, url });
+    setViewerOpen(true);
+  };
 
   return (
     <section className="py-32 bg-black relative">
@@ -44,10 +56,10 @@ export function LiveDemos() {
                 Explore our latest digital twins. Click any project to load the interactive 3D space directly in your browser.
               </p>
             </div>
-            <button className="flex items-center gap-2 text-accent-cyan hover:text-white transition-colors group">
+            <Link href="/portfolio" className="flex items-center gap-2 text-accent-cyan hover:text-white transition-colors group">
               <span className="font-semibold uppercase tracking-wider text-sm">View Full Portfolio</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
-            </button>
+            </Link>
           </div>
         </AnimatedSection>
 
@@ -58,6 +70,7 @@ export function LiveDemos() {
                 className="group relative h-[450px] rounded-3xl overflow-hidden cursor-pointer"
                 onMouseEnter={() => setActiveDemo(index)}
                 onMouseLeave={() => setActiveDemo(null)}
+                onClick={() => openViewer(demo.title, demo.url)}
               >
                 {/* Background Image */}
                 <div 
@@ -103,6 +116,13 @@ export function LiveDemos() {
           ))}
         </div>
       </div>
+
+      <MatterportViewer 
+        isOpen={viewerOpen} 
+        onClose={() => setViewerOpen(false)} 
+        title={selectedDemo.title} 
+        url={selectedDemo.url}
+      />
     </section>
   );
 }

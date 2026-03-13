@@ -33,10 +33,10 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-6 text-white leading-tight"
+          className="text-4xl md:text-6xl lg:text-7xl font-black tracking-tight mb-6 text-white leading-tight"
         >
           Step Inside The <br className="hidden md:block" />
-          <span className="gradient-text">Future of Space</span>
+          <span className="gradient-text pr-2">Future of Space</span>
         </motion.h1>
 
         <motion.p
@@ -52,7 +52,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col sm:flex-row gap-6 items-center"
+          className="flex flex-col sm:flex-row gap-12 items-center"
         >
           <Link
             href="/portfolio"

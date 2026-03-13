@@ -52,9 +52,9 @@ export function ServicesPreview() {
               <div className="group h-full glass-dark p-8 rounded-3xl hover:bg-white/5 transition-all duration-500 border-white/5 hover:border-accent-cyan/30 flex flex-col items-start relative overflow-hidden">
                 <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-10 blur-3xl transition-opacity duration-700 rounded-full`} />
                 
-                <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500 border border-white/10 relative">
-                  <service.icon className="w-6 h-6 text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-br group-hover:from-white group-hover:to-white/50 relative z-10" />
-                  <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-20 transition-opacity duration-500`} />
+                <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500 border border-white/10 relative overflow-hidden">
+                  <service.icon className="w-6 h-6 text-white group-hover:text-accent-cyan transition-colors relative z-10" />
+                  <div className={`absolute inset-0 bg-gradient-to-br ${service.color} opacity-0 group-hover:opacity-20 transition-opacity duration-500`} />
                 </div>
                 
                 <h3 className="text-xl font-semibold text-white mb-4 group-hover:text-glow transition-all">{service.title}</h3>
